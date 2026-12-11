@@ -1,11 +1,11 @@
-# Vehicle photos (Cassutti Home, Vehicles page)
+# Vehicle photos (Cassutti Home, Vehicles page and tile)
 
-Both are Wikimedia Commons photos with the background removed (rembg, isnet-general-use),
-cropped and centered on a transparent 16:9 canvas (960x540, WebP).
+- f150-2021-dark-gray.webp: Paul's own truck image from the Ford app (dark gray 2021 F-150 SuperCrew),
+  background removed (rembg isnet-general-use), placed on pure white with a soft ground shadow, 600x262.
+  Source file on the box: /workspace/cassutti-home/vehicle-src/f150-ford-app.png
+- rx350-2024-white.webp: Elizabeth's own image from the Lexus app (white 2024 RX350), same treatment, 600x262.
+  Source file on the box: /workspace/cassutti-home/vehicle-src/rx350-lexus-app.png
+- vehicles-icon.webp: round tile icon made from the two cutouts above (256x256).
 
-- f150-2021-gray.webp: stand-in for Paul's gray 2021 Ford F-150 XL. Photo shows a 2021 Ford F-150 XLT
-  (FX4) in a light silver/gray, 3/4 front view.
-  Source: https://commons.wikimedia.org/wiki/File:Ford_F-150_V8_XLT_2021.jpg (CC BY-SA 4.0)
-- rx350-2024-white.webp: stand-in for Elizabeth's white 2024 Lexus RX350. Photo shows a 2023 Lexus RX350
-  (same generation, same look) in white, 3/4 front view.
-  Source: https://commons.wikimedia.org/wiki/File:2023_Lexus_RX350,_front_1.25.23.jpg by Kevauto (CC BY-SA 4.0)
+The two cars face each other (truck faces right, Lexus faces left) when the cards sit side by side;
+neither is mirrored, so the badges read correctly.

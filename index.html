@@ -10,6 +10,7 @@
   <meta name="theme-color" content="#0F5257">
   <meta name="color-scheme" content="light">
   <meta name="robots" content="noindex">
+  <link rel="apple-touch-startup-image" href="icons/c-teal-512.png?v=2">
   <title>Home</title>
   <link rel="manifest" href="manifest.json?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/c-teal-180.png?v=2">
@@ -60,6 +61,10 @@
         if (!trusted(event.origin)) return;
         if (event.data && event.data.type === 'home-ready') splash.hidden = true;
       });
+      // Pass ?display=wall through to the app (wall-display mode).
+      if (/(?:^|[?&])display=wall(?:&|$)/.test(window.location.search)) {
+        url += (url.indexOf('?') === -1 ? '?' : '&') + 'display=wall';
+      }
       frame.hidden = false;
       frame.src = url;
       window.setTimeout(function () {

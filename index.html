@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Home">
+  <meta name="theme-color" content="#D9622B">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex">
+  <title>Home</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/house-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/house-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/house-512.png">
+  <style>
+    [hidden] { display: none !important; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #FFF8F0; color: #2B2118; }
+    body { min-height: 100dvh; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    #splash { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; background: #FFF8F0; }
+    #splash img { width: 120px; height: 120px; border-radius: 28px; }
+    h1 { margin: 0; font-size: 30px; font-weight: 800; }
+    p { margin: 0; font-size: 17px; font-weight: 600; }
+    .open { display: flex; align-items: center; justify-content: center; width: min(100%, 420px); min-height: 64px; padding: 0 18px; border-radius: 14px; background: #D9622B; color: #fff; font-size: 20px; font-weight: 700; text-decoration: none; }
+    #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #FFF8F0; }
+  </style>
+  <script src="config.js"></script>
+</head>
+<body>
+  <iframe id="app" title="Home" hidden></iframe>
+  <div id="splash">
+    <img src="icons/house-180.png" alt="">
+    <h1>Home</h1>
+    <p id="status">Opening Home…</p>
+    <a id="open" class="open" hidden>Open Home</a>
+  </div>
+  <script>
+    (function () {
+      var url = window.HOME_EXEC_URL || '';
+      var splash = document.getElementById('splash');
+      var status = document.getElementById('status');
+      var open = document.getElementById('open');
+      var frame = document.getElementById('app');
+      function showOpen(message) {
+        status.textContent = message;
+        if (!url) return;
+        open.hidden = false;
+        open.href = url;
+      }
+      if (!url) { showOpen('Paste the Apps Script /exec URL into config.js, then publish this page again.'); return; }
+      function trusted(origin) {
+        var host;
+        try { host = new URL(origin).hostname; } catch (err) { return false; }
+        return host === 'script.google.com' || /(^|[.-])script\.googleusercontent\.com$/.test(host);
+      }
+      window.addEventListener('message', function (event) {
+        if (!trusted(event.origin)) return;
+        if (event.data && event.data.type === 'home-ready') splash.hidden = true;
+      });
+      frame.hidden = false;
+      frame.src = url;
+      window.setTimeout(function () {
+        if (splash.hidden) return;
+        showOpen('If Home does not appear, open it full screen.');
+      }, 4000);
+    })();
+  </script>
+</body>
+</html>

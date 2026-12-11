@@ -1,0 +1,16 @@
+{
+  "name": "Home",
+  "short_name": "Home",
+  "description": "Cassutti family home dashboard",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "/cassutti-home/",
+  "display": "standalone",
+  "background_color": "#FFF8F0",
+  "theme_color": "#D9622B",
+  "icons": [
+    { "src": "icons/house-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icons/house-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/house-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
